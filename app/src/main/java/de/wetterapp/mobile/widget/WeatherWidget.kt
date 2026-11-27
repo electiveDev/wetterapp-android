@@ -161,12 +161,10 @@ private fun WeatherWidgetContent(
         WidgetDivider()
         val forecastDays = snapshot.forecastDays.orEmpty()
         if (forecastDays.isNotEmpty()) {
-            val weeklyDaysModifier = if (compact && !narrow) {
-                GlanceModifier.fillMaxWidth().defaultWeight()
-            } else {
-                GlanceModifier.fillMaxWidth().height(
-                    if (compact) 66.dp + compactVerticalBoost * 0.75f else 80.dp,
-                )
+            val weeklyDaysModifier = when {
+                compact && !narrow -> GlanceModifier.fillMaxWidth().defaultWeight()
+                compact -> GlanceModifier.fillMaxWidth().height(66.dp + compactVerticalBoost * 0.75f)
+                else -> GlanceModifier.fillMaxWidth()
             }
             WeeklyWeatherDays(context, forecastDays, widgetWidth, compact, compactVerticalBoost, weeklyDaysModifier)
         } else {
