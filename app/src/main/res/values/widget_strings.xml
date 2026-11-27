@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weather_widget_description">Aktuelles Wetter und die Vorhersage für deinen Standort</string>
+    <string name="widget_title">Wetter</string>
+    <string name="widget_location_title">Mein Standort</string>
+    <string name="widget_no_location_title">Standort auswählen</string>
+    <string name="widget_no_location_message">Öffne die Wetterapp und wähle einen Standort aus.</string>
+    <string name="widget_loading">Wetterdaten werden geladen.</string>
+    <string name="widget_unavailable">Wetterdaten sind derzeit nicht verfügbar.</string>
+    <string name="widget_forecast_unavailable">Tagesvorhersage nicht verfügbar</string>
+    <string name="widget_updated">Stand %1$s</string>
+    <string name="widget_updated_stale">Veraltet · %1$s</string>
+    <string name="widget_attribution">Open-Meteo · CC BY 4.0</string>
+    <string name="widget_condition_sunny">Sonnig</string>
+    <string name="widget_condition_partly_cloudy">Teilweise bewölkt</string>
+    <string name="widget_condition_cloudy">Bedeckt</string>
+    <string name="widget_condition_fog">Neblig</string>
+    <string name="widget_condition_drizzle">Nieselregen</string>
+    <string name="widget_condition_freezing_drizzle">Gefrierender Nieselregen</string>
+    <string name="widget_condition_rain">Regen</string>
+    <string name="widget_condition_freezing_rain">Gefrierender Regen</string>
+    <string name="widget_condition_snow">Schnee</string>
+    <string name="widget_condition_thunderstorm">Gewitter</string>
+    <string name="widget_condition_unknown">Wetterzustand nicht verfügbar</string>
+    <string name="widget_today_high_low">Heute · Max / Min</string>
+    <string name="widget_days_unavailable">Keine Tageswerte</string>
+</resources>
