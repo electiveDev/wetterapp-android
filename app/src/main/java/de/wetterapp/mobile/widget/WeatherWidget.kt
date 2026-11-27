@@ -156,7 +156,7 @@ private fun WeatherWidgetContent(
             return@Column
         }
 
-        WeatherWidgetHeader(context, snapshot, state.refreshPending, compact, compactVerticalBoost)
+        WeatherWidgetHeader(context, snapshot, compact, compactVerticalBoost)
         WeatherWidgetCurrent(context, snapshot, compact, narrow, wideCompact, compactVerticalBoost)
         WidgetDivider()
         val forecastDays = snapshot.forecastDays.orEmpty()
@@ -185,7 +185,6 @@ private fun WeatherWidgetContent(
 private fun WeatherWidgetHeader(
     context: Context,
     snapshot: WeatherWidgetSnapshot,
-    refreshPending: Boolean,
     compact: Boolean,
     compactVerticalBoost: Dp,
 ) {
@@ -211,7 +210,6 @@ private fun WeatherWidgetHeader(
         Spacer(GlanceModifier.defaultWeight())
         val dataStale = snapshot.providerDataStale ||
             System.currentTimeMillis() - snapshot.updatedAtMillis > MAX_FRESH_AGE_MILLIS
-        val stale = dataStale || refreshPending
         val updatedAt = DateFormat.getTimeFormat(context).format(Date(snapshot.updatedAtMillis))
         if (compact) {
             Text(
@@ -235,7 +233,7 @@ private fun WeatherWidgetHeader(
                 )
                 Text(
                     text = context.getString(
-                        if (stale) R.string.widget_updated_stale else R.string.widget_updated,
+                        if (dataStale) R.string.widget_updated_stale else R.string.widget_updated,
                         updatedAt,
                     ),
                     style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 8.sp),
